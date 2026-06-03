@@ -1,0 +1,48 @@
+> 
+> # Suppression des coordonnées manquantes
+> 
+> carte <- IRVE[
++   !is.na(IRVE$consolidated_latitude) &
++     !is.na(IRVE$consolidated_longitude),
++ ]
+> 
+> 
+> # Carte interactive centrée sur la France
+> 
+> leaflet(carte) %>%
++   addTiles() %>%
++   setView(
++     lng = 2.5,
++     lat = 46.5,
++     zoom = 6
++   ) %>%
++   addCircleMarkers(
++     lng = ~consolidated_longitude,
++     lat = ~consolidated_latitude,
++     radius = 2,
++     stroke = FALSE,
++     fillOpacity = 0.6,
++     popup = ~paste(
++       "<b>Station :</b>", nom_station,
++       "<br><b>Commune :</b>", consolidated_commune,
++       "<br><b>Puissance :</b>", puissance_nominale, "kW"
++     )
++   )
+> carte$cat_puissance <- cut(
++   carte$puissance_nominale,
++   breaks = c(0, 22, 50, 150, 350),
++   labels = c(
++     "Lente (<22 kW)",
++     "Normale (22-50 kW)",
++     "Rapide (50-150 kW)",
++     "Ultra rapide (>150 kW)"
++   )
++  <- colorFactor(
++   c("green", "blue", "orange", "red"),
++   domain = carte$cat_puissance
++ )
++ 
++ leaflet(carte) %>%
+Erreur : symbole inattendu dans :
+"
+leaflet"
